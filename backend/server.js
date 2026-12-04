@@ -20,8 +20,12 @@ app.use('/api/tasks', taskRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-connectDB().then(() => {
+connectDB();
+
+if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
   });
-});
+}
+
+module.exports = app;
